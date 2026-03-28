@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy Intelligence And Conflict Resolution System</title>
+  <meta name="description"
+    content="Policy Conflict Verification & Intelligence Platform — upload, analyse, and compare policy documents using AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+
+<body>
+  <!-- ── Navigation ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#grad)" />
+          <path d="M8 10h16M8 16h12M8 22h8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="24" cy="22" r="4" fill="#22d3ee" stroke="#fff" stroke-width="1.5" />
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#6366f1" />
+              <stop offset="1" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="nav-title">Policy Intelligence And Conflict Resolution System</span>
+    </div>
+    <div class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-view="login" onclick="showView('login')">Login</button>
+    </div>
+    <div class="nav-user hidden" id="navUser">
+      <span class="user-badge" id="userBadge">—</span>
+      <button class="btn btn-ghost btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ── Main views ── -->
+  <main class="main" id="mainContent">
+
+    <!-- Login / Register -->
+    <div id="view-login" class="view active">
+      <div class="auth-container">
+        <div class="auth-card glass">
+          <div class="auth-header">
+            <div class="auth-icon">⚖️</div>
+            <h1 class="auth-title">Policy Intelligence And Conflict Resolution System</h1>
+            <p class="auth-subtitle">Policy Conflict Verification & Intelligence Platform</p>
+          </div>
+          <div class="tab-row">
+            <button class="tab-btn active" id="loginTabBtn" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="tab-btn" id="registerTabBtn" onclick="switchAuthTab('register')">Register</button>
+          </div>
+
+          <!-- Login form -->
+          <form id="loginForm" class="auth-form" onsubmit="doLogin(event)">
+            <div class="field">
+              <label class="label">Email</label>
+              <input id="loginEmail" type="email" class="input" placeholder="admin@policyiq.dev" required />
+            </div>
+            <div class="field">
+              <label class="label">Password</label>
+              <input id="loginPassword" type="password" class="input" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+            </button>
+          </form>
+
+          <!-- Register form -->
+          <form id="registerForm" class="auth-form hidden" onsubmit="doRegister(event)">
+            <div class="field">
+              <label class="label">Full Name</label>
+              <input id="regName" type="text" class="input" placeholder="Jane Smith" required />
+            </div>
+            <div class="field">
+              <label class="label">Username</label>
+              <input id="regUsername" type="text" class="input" placeholder="janesmith" required />
+            </div>
+            <div class="field">
+              <label class="label">Email</label>
+              <input id="regEmail" type="email" class="input" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label class="label">Password</label>
+              <input id="regPassword" type="password" class="input" placeholder="Min 8 chars" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+              <span class="btn-text">Create Account</span>
+            </button>
+          </form>
+
+          <div id="authError" class="alert alert-error hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Portal -->
+    <div id="view-admin" class="view">
+      <div class="portal-container">
+        <header class="portal-header">
+          <div>
+            <h2 class="portal-title">Admin Portal</h2>
+            <p class="portal-desc">Upload policies, run conflict analysis, and manage the platform.</p>
+          </div>
+        </header>
+
+        <div class="grid-3">
+          <!-- Upload card -->
+          <div class="card glass">
+            <div class="card-icon">📄</div>
+            <h3 class="card-title">Upload Policy</h3>
+            <form id="uploadForm" onsubmit="uploadPolicy(event)">
+              <div class="field">
+                <label class="label">Title</label>
+                <input id="policyTitle" class="input" placeholder="Data Privacy Policy 2024" required />
+              </div>
+              <div class="field">
+                <label class="label">Organisation</label>
+                <input id="policyOrg" class="input" placeholder="Acme Corp" />
+              </div>
+              <div class="field">
+                <label class="label">File (PDF or TXT)</label>
+                <div class="file-drop" id="fileDrop" ondragover="event.preventDefault()" ondrop="handleFileDrop(event)">
+                  <input type="file" id="policyFile" accept=".pdf,.txt" class="file-input"
+                    onchange="handleFileSelect(event)" />
+                  <div class="file-drop-inner">
+                    <span class="file-drop-icon">☁️</span>
+                    <span id="fileDropLabel">Drop file or click to browse</span>
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full" id="uploadBtn">Upload & Extract</button>
+            </form>
+            <div id="uploadResult" class="result-box hidden"></div>
+          </div>
+
+          <!-- Policies list -->
+          <div class="card glass">
+            <div class="card-header-row">
+              <div class="card-icon">📋</div>
+              <h3 class="card-title">Policies</h3>
+              <button class="btn btn-ghost btn-sm" onclick="loadPolicies()">↻</button>
+            </div>
+            <div id="policiesList" class="scroll-list">
+              <p class="muted">Loading…</p>
+            </div>
+          </div>
+
+          <!-- Analysis panel -->
+          <div class="card glass">
+            <div class="card-icon">🔬</div>
+            <h3 class="card-title">Conflict Analysis</h3>
+            <div class="field">
+              <label class="label">Policy Version ID</label>
+              <input id="analyseVersionId" class="input input-mono" placeholder="UUID" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label">T_Duplicate</label>
+                <input id="tDup" class="input" type="number" step="0.01" min="0" max="1" value="0.90" />
+              </div>
+              <div class="field">
+                <label class="label">T_Modified</label>
+                <input id="tMod" class="input" type="number" step="0.01" min="0" max="1" value="0.70" />
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-secondary" onclick="runSegment()">Segment</button>
+              <button class="btn btn-secondary" onclick="runEmbed()">Embed</button>
+              <button class="btn btn-primary" onclick="runAnalyse()">Analyse</button>
+            </div>
+            <div id="analyseResult" class="result-box hidden"></div>
+          </div>
+        </div>
+
+        <!-- Conflicts table -->
+        <div class="card glass mt-4">
+          <div class="card-header-row">
+            <div class="card-icon">⚡</div>
+            <h3 class="card-title">Conflict Records</h3>
+            <select id="conflictFilter" class="input input-sm">
+              <option value="">All</option>
+              <option value="duplicate">Duplicate</option>
+              <option value="modified">Modified</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="loadConflicts()">↻</button>
+          </div>
+          <div id="conflictsTable" class="table-wrap">
+            <p class="muted">Select a version and run "Analyse" to see conflicts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviewer Portal -->
+    <div id="view-reviewer" class="view">
+      <div class="portal-container">
+        <header class="portal-header">
+          <div>
+            <h2 class="portal-title">Reviewer Portal</h2>
+            <p class="portal-desc">Review, generate, and approve policy summaries.</p>
+          </div>
+        </header>
+
+        <div class="grid-2">
+          <!-- Generate summary -->
+          <div class="card glass">
+            <div class="card-icon">✍️</div>
+            <h3 class="card-title">Generate Summary</h3>
+            <div class="field">
+              <label class="label">Policy Version ID</label>
+              <input id="summaryVersionId" class="input input-mono" placeholder="UUID" />
+            </div>
+            <div class="field">
+              <label class="label">Method</label>
+              <select id="summaryMethod" class="input">
+                <option value="auto">Auto (LLM → Extractive fallback)</option>
+                <option value="extractive">Extractive (TF-IDF)</option>
+                <option value="llm">LLM only</option>
+              </select>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary" onclick="generateSummary()">Generate</button>
+              <button class="btn btn-secondary" onclick="fetchSummary()">Fetch Existing</button>
+            </div>
+            <div id="summaryResult" class="result-box hidden"></div>
+          </div>
+
+          <!-- Summary display -->
+          <div class="card glass">
+            <div class="card-icon">📊</div>
+            <h3 class="card-title">Summary Preview</h3>
+            <div id="summaryPreview" class="summary-preview">
+              <p class="muted">Generate or fetch a summary to preview it here.</p>
+            </div>
+            <div id="approvePanel" class="hidden mt-3">
+              <button class="btn btn-success btn-full" onclick="approveSummary()">✓ Approve Summary</button>
+              <p class="hint" id="approveStatus"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Portal -->
+    <div id="view-community" class="view">
+      <div class="portal-container">
+        <header class="portal-header">
+          <div>
+            <h2 class="portal-title">Community Portal</h2>
+            <p class="portal-desc">Browse approved policy summaries, comment, and vote.</p>
+          </div>
+        </header>
+
+        <div class="grid-2">
+          <!-- Policy browser -->
+          <div class="card glass">
+            <div class="card-header-row">
+              <div class="card-icon">🗂️</div>
+              <h3 class="card-title">Browse Policies</h3>
+              <button class="btn btn-ghost btn-sm" onclick="loadCommunityPolicies()">↻</button>
+            </div>
+            <div id="communityPoliciesList" class="scroll-list">
+              <p class="muted">Loading…</p>
+            </div>
+          </div>
+
+          <!-- Summary viewer + comments -->
+          <div class="card glass">
+            <div class="card-icon">💬</div>
+            <h3 class="card-title">Summary & Discussion</h3>
+            <div id="communityContent">
+              <p class="muted">Select a policy to read its summary.</p>
+            </div>
+
+            <div id="commentSection" class="hidden mt-3">
+              <h4 class="subheading">Comments</h4>
+              <div id="commentsList" class="comments-list"></div>
+              <form onsubmit="postComment(event)" class="comment-form mt-2">
+                <textarea id="commentBody" class="input textarea" placeholder="Share your thoughts…" rows="3"
+                  required></textarea>
+                <button type="submit" class="btn btn-primary btn-sm mt-1">Post Comment</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/js/app.js?v=7"></script>
+</body>
+
+</html>

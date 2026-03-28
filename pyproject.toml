@@ -1,0 +1,44 @@
+[project]
+name = "policy-platform"
+version = "1.0.0"
+description = "Policy Conflict Verification & Policy Intelligence Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pdf2image>=1.17.0",
+    "pytesseract>=0.3.13",
+]
+
+[tool.uv]
+# uv reads requirements.txt for installation; pyproject.toml governs dev tooling
+dev-dependencies = [
+    "pytest>=8.2.1",
+    "pytest-asyncio>=0.23.7",
+    "pytest-cov>=5.0.0",
+    "httpx>=0.27.0",
+    "factory-boy>=3.3.0",
+    "black>=24.4.2",
+    "ruff>=0.4.4",
+    "mypy>=1.10.0",
+]
+
+[tool.ruff]
+line-length = 99
+target-version = "py311"
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.black]
+line-length = 99
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=term-missing -q"

@@ -1,0 +1,15 @@
+.venv
+.git
+__pycache__
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+data
+pg_data
+qdrant_data
+upload_data
+*.pyc
+*.pyo
+*.pyd
+*.db
